@@ -26,7 +26,15 @@ function ExpenseForm() {
 
     const handleSubmit = e => {
         e.preventDefault()
-        addExpense(inputState)
+        
+        // Convert date to ISO string for proper serialization
+        const formData = {
+            ...inputState,
+            amount: inputState.amount.toString(), // Ensure amount is string for API
+            date: inputState.date instanceof Date ? inputState.date.toISOString() : inputState.date
+        }
+        
+        addExpense(formData)
         setInputState({
             title: '',
             amount: '',
@@ -52,7 +60,7 @@ function ExpenseForm() {
                 <input value={amount}  
                     type="text" 
                     name={'amount'} 
-                    placeholder={'Expense Amount'}
+                    placeholder={'$ Expense Amount'}
                     onChange={handleInput('amount')} 
                 />
             </div>

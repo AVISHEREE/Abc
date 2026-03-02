@@ -6,7 +6,7 @@ import logo_kharcha_guru from '../../img/logo_kharcha_guru.png';
 import BACKGROUND_LOGIN_SIGNUP from '../../img/BACKGROUND_LOGIN_SIGNUP.png';
 
 const Login = () => {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');  // State for error message
   const { login } = useContext(AuthContext);
@@ -14,9 +14,9 @@ const Login = () => {
   const handleSubmit = async(e) => {
     e.preventDefault();
     try {
-      await login(username, password);
+      await login(email, password);
     } catch (err) {
-      setError('Invalid username or password');  // Set error message
+      setError('Invalid email or password');  // Set error message
     }
   };
 
@@ -93,9 +93,11 @@ const Login = () => {
             borderRadius: '50%',
           },
           error: {
-            color: 'red',
+            color: '#dc3545',
             textAlign: 'center',
             marginBottom: '10px',
+            fontSize: '14px',
+            fontWeight: '500',
           },
         };
 
@@ -113,11 +115,12 @@ const Login = () => {
         <p style={styles.subtitle}>Streamline your expense management...</p>
         {error && <p style={styles.error}>{error}</p>}
         <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          type="email"
+          placeholder="Email Address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
+          required
         />
         <input
           type="password"

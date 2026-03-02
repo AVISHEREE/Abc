@@ -30,7 +30,15 @@ function Form() {
 
     const handleSubmit = e => {
         e.preventDefault()
-        addIncome(inputState)
+        
+        // Convert date to ISO string for proper serialization
+        const formData = {
+            ...inputState,
+            amount: inputState.amount.toString(), // Ensure amount is string for API
+            date: inputState.date instanceof Date ? inputState.date.toISOString() : inputState.date
+        }
+        
+        addIncome(formData)
         setInputState({
             title: '',
             amount: '',
@@ -56,7 +64,7 @@ function Form() {
                 <input value={amount}  
                     type="text" 
                     name={'amount'} 
-                    placeholder={'Salary Amount'}
+                    placeholder={'$ Salary Amount'}
                     onChange={handleInput('amount')} 
                 />
             </div>

@@ -108,9 +108,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (username, password) => {
+  const login = async (email, password) => {
     try {
-      const response = await axios.post('/api/v1/auth/login', { username, password });
+      const response = await axios.post('/api/v1/auth/login', { username: email, password });
       localStorage.setItem('token', response.data.token);
       setUser(response.data.user);
       navigate('/');
@@ -121,12 +121,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const signup = async (username, password) => {
+  const signup = async (email, password) => {
     try {
-      const response = await axios.post('/api/v1/auth/signup', { username, password });
+      const response = await axios.post('/api/v1/auth/signup', { username: email, password });
       console.log('Signup response:', response);
       navigate('/login');
-      // login(username, password);
+      // login(email, password);
     } catch (error) {
       console.error('Error during signup:', error);
       // Optionally, handle error (e.g., show an error message)

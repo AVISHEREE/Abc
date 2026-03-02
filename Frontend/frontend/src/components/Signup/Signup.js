@@ -6,14 +6,14 @@ import logo_kharcha_guru from '../../img/logo_kharcha_guru.png';
 import BACKGROUND_LOGIN_SIGNUP from '../../img/BACKGROUND_LOGIN_SIGNUP.png';
 
 const Signup = () => {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const { signup } = useContext(AuthContext);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    signup(username, password).catch(err => {
+    signup(email, password).catch(err => {
       setError('Signup failed. Please try again.');
     });
   };
@@ -24,10 +24,15 @@ const Signup = () => {
       alignItems: 'center',
       justifyContent: 'center',
       height: '100vh',
-      backgroundColor: '#FFF0F5',  // Example pink-purple mix
+      width: '100vw',
+      overflow: 'hidden',
+      backgroundImage: `url(${BACKGROUND_LOGIN_SIGNUP})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
     },
     form: {
-      backgroundColor: '#ffffff',
+      backgroundColor: '#FFF0F5',
       padding: '40px',
       borderRadius: '20px',
       boxShadow: '0px 8px 16px rgba(0, 0, 0, 0.1)',
@@ -46,7 +51,7 @@ const Signup = () => {
     button: {
       width: '100%',
       padding: '12px',
-      backgroundColor: 'green',  // Example pink-purple mix
+      backgroundColor: '#28a745',
       color: '#fff',
       border: 'none',
       borderRadius: '10px',
@@ -54,6 +59,7 @@ const Signup = () => {
       cursor: 'pointer',
       marginTop: '15px',
       transition: 'background-color 0.3s ease',
+      fontWeight: '600',
     },
     heading: {
       textAlign: 'center',
@@ -83,6 +89,13 @@ const Signup = () => {
       height: '80px',
       borderRadius: '50%',  // Circular shape
     },
+    error: {
+      color: '#dc3545',
+      textAlign: 'center',
+      marginTop: '10px',
+      fontSize: '14px',
+      fontWeight: '500',
+    },
   };
 
   return (
@@ -97,11 +110,12 @@ const Signup = () => {
         <form style={styles.form} onSubmit={handleSubmit}>
         <h2 style={styles.heading}>New User</h2>
         <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          type="email"
+          placeholder="Email Address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
+          required
         />
         <input
           type="password"
@@ -110,7 +124,10 @@ const Signup = () => {
           onChange={(e) => setPassword(e.target.value)}
           style={styles.input}
         />
-        <button type="submit" style={styles.button}>
+        <button type="submit" style={styles.button}
+        onMouseEnter={(e) => (e.target.style.backgroundColor = '#218838')}
+        onMouseLeave={(e) => (e.target.style.backgroundColor = '#28a745')}
+        >
           Signup
         </button>
         {error && <p style={styles.error}>{error}</p>}

@@ -36,7 +36,7 @@ router.post('/signup', async (req, res) => {
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
   try {
-    const user = await User.findOne({ username });
+    const user = await User.findOne({ email: username });
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).send({ message: 'Invalid credentials' });
     }

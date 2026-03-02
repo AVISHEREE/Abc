@@ -4,35 +4,35 @@ const IncomeSchema= require("../models/IncomeModel")
 exports.addIncome = async (req, res) => {
     const {title, amount, category, description, date}  = req.body
 
-
-    // below is the instance of the income schema created
-    const income = IncomeSchema({
-        title,
-        amount,
-        category,
-        description,
-        date
-    })
-
-     // to save this data into the database
-
     try {
-//         //validations
-        if(!title || !category || !description || !date||!amount){
+        // Validations
+        if(!title || !category || !description || !date || !amount){
             return res.status(400).json({message: 'All fields are required!'})
         }
-        if(amount <= 0 || !amount === 'number'){
+        
+        // Convert amount to number and validate
+        const numAmount = parseFloat(amount);
+        if(isNaN(numAmount) || numAmount <= 0){
             return res.status(400).json({message: 'Amount must be a positive number!'})
         }
 
-        // saving the instance income to the database
+        // Create instance of the income schema with converted amount
+        const income = IncomeSchema({
+            title,
+            amount: numAmount,
+            category,
+            description,
+            date
+        })
+
+        // Save this data into the database
         await income.save()
         res.status(200).json({message: 'Income Added'})
     } 
     catch (error) {
-        res.status(500).json({message: 'Server Error'})
+        console.error('Error adding income:', error);
+        res.status(500).json({message: 'Server Error', error: error.message})
     }
-    console.log(income)
 }
  // method for getting all of our documents
 
